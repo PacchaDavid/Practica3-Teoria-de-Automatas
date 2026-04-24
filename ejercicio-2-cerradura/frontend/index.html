@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AFD Cerradura Inteligente</title>
+  <meta name="description" content="Simulador AFD de cerradura inteligente IoT con intentos correctos y fallidos - Teoría de Autómatas">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="console">
+    <header>
+      <h1>Sistema de Seguridad IoT</h1>
+      <p>Simulador AFD de intentos correctos y fallidos.</p>
+    </header>
+
+    <section class="control card">
+      <label for="cadena">Secuencia de intentos</label>
+      <div class="row">
+        <input id="cadena" type="text" placeholder="Ej: fffc o cff" autocomplete="off">
+        <button id="validarBtn">Validar</button>
+      </div>
+      <p class="hint">Alfabeto: c (correcto), f (fallido)</p>
+
+      <div id="estadoCarga" class="loading hidden">Analizando intentos...</div>
+      <div id="resultado" class="result neutral">Esperando validacion</div>
+      <div id="estadoFinal" class="state"></div>
+      <div id="candado" class="lock">🔓</div>
+      <div id="mensajeError" class="error hidden"></div>
+    </section>
+
+    <section class="trace card">
+      <h2>Traza de ejecucion</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Simbolo</th>
+            <th>Antes</th>
+            <th>Despues</th>
+            <th>Fallos</th>
+          </tr>
+        </thead>
+        <tbody id="trazaBody">
+          <tr><td colspan="5" class="empty">Sin datos aun.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="reference card">
+      <h2>Referencia</h2>
+      <p><strong>Alfabeto:</strong> {c, f}</p>
+      <p><strong>Estados validos:</strong> q0, q1, q2, q3, q4, qError</p>
+      <p><strong>Aceptacion:</strong> q0</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

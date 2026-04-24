@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AFD Bancario - Flujo de Transacciones</title>
+  <meta name="description" content="Simulador de AFD para validación de flujos de transacciones bancarias - Teoría de Autómatas">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="layout">
+    <section class="panel hero">
+      <p class="kicker">Teoria de Automatas</p>
+      <h1>Validador de Flujo de Transacciones Bancarias</h1>
+      <p class="subtitle">Simulacion de un AFD para autorizacion, captura, liquidacion y cancelacion.</p>
+    </section>
+
+    <section class="panel control">
+      <label for="cadena">Cadena de eventos</label>
+      <div class="input-row">
+        <input id="cadena" type="text" placeholder="Ej: acl o acx" autocomplete="off">
+        <button id="validarBtn">Validar</button>
+      </div>
+      <p class="hint">Usa solo simbolos: a, c, l, x</p>
+
+      <div id="estadoCarga" class="loading hidden">Procesando transaccion...</div>
+      <div id="resultado" class="result neutral">Esperando validacion</div>
+      <div id="estadoFinal" class="final-state"></div>
+      <div id="mensajeError" class="error hidden"></div>
+    </section>
+
+    <section class="panel trace">
+      <h2>Traza de ejecucion</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Simbolo</th>
+              <th>Estado antes</th>
+              <th>Estado despues</th>
+            </tr>
+          </thead>
+          <tbody id="trazaBody">
+            <tr>
+              <td colspan="4" class="empty">Sin datos aun.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel reference">
+      <h2>Referencia del automata</h2>
+      <p><strong>Alfabeto:</strong> {a, c, l, x}</p>
+      <ul>
+        <li>a = Autorizacion</li>
+        <li>c = Captura</li>
+        <li>l = Liquidacion</li>
+        <li>x = Cancelacion</li>
+      </ul>
+      <p><strong>Estados validos:</strong> q0, q1, q2, q3, qE, qError</p>
+      <p><strong>Aceptacion:</strong> q3 (Completado)</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

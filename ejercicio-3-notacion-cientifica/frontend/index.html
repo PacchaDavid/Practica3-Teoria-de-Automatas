@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AFD Notacion Cientifica</title>
+  <meta name="description" content="Analizador léxico de notación científica con AFD - Teoría de Autómatas">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=EB+Garamond:wght@500;700&family=STIX+Two+Text:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="paper">
+    <header>
+      <h1>Analizador Lexico de Notacion Cientifica</h1>
+      <p>El backend valida solo la cadena simbolica del alfabeto {d, s, p, e}.</p>
+    </header>
+
+    <section class="panel">
+      <label for="numeroReal">Numero real</label>
+      <div class="row">
+        <input id="numeroReal" type="text" placeholder="Ej: +3.14e-10" autocomplete="off">
+        <button id="validarBtn">Validar</button>
+      </div>
+      <p id="conversion" class="conversion">Conversion: -</p>
+
+      <div id="estadoCarga" class="loading hidden">Evaluando expresion...</div>
+      <div id="resultado" class="result neutral">Esperando validacion</div>
+      <div id="estadoFinal" class="final"></div>
+      <div id="mensajeError" class="error hidden"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Traza de ejecucion</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Caracter</th>
+            <th>Clase</th>
+            <th>Estado antes</th>
+            <th>Estado despues</th>
+          </tr>
+        </thead>
+        <tbody id="trazaBody">
+          <tr><td colspan="5" class="empty">Sin datos aun.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel reference">
+      <h2>Referencia</h2>
+      <p><strong>Alfabeto simbolico:</strong> {d, s, p, e}</p>
+      <ul>
+        <li>d = digito (0-9)</li>
+        <li>s = signo (+ o -)</li>
+        <li>p = punto decimal (.)</li>
+        <li>e = exponente (e o E)</li>
+      </ul>
+      <p><strong>Estados validos:</strong> q0, q1, q2, q3, q4, q5, q6, q7, qE</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
