@@ -1,5 +1,5 @@
 const endpointFromQuery = new URLSearchParams(window.location.search).get("backend");
-const endpoint = endpointFromQuery || window.__BACKEND_ENDPOINT__ || "http://localhost:5000/validar";
+const endpoint = endpointFromQuery || window.__BACKEND_ENDPOINT__ || "http://localhost:5003/validar";
 
 const numeroRealInput = document.getElementById("numeroReal");
 const validarBtn = document.getElementById("validarBtn");
