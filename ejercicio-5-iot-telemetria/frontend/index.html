@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AFND Telemetria IoT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="dash">
+    <section class="card hero">
+      <h1>Validador de Protocolo de Telemetria IoT</h1>
+      <p>AFND para secuencias de paquetes con HDR, lecturas y CRC.</p>
+    </section>
+
+    <section class="card control">
+      <label for="cadena">Cadena del paquete</label>
+      <div class="row">
+        <input id="cadena" type="text" placeholder="Ej: httmc" autocomplete="off">
+        <button id="validarBtn">Validar</button>
+      </div>
+
+      <div class="builder">
+        <p>Construir paquete por botones:</p>
+        <div class="chips">
+          <button type="button" class="chip" data-symbol="h">HDR</button>
+          <button type="button" class="chip" data-symbol="t">TEMP</button>
+          <button type="button" class="chip" data-symbol="m">HUM</button>
+          <button type="button" class="chip" data-symbol="c">CRC</button>
+          <button type="button" id="limpiarBtn" class="chip danger">Limpiar</button>
+        </div>
+      </div>
+
+      <p id="secuenciaVisual" class="sequence">Secuencia: (vacia)</p>
+      <div id="estadoCarga" class="loading hidden">Validando paquete...</div>
+      <div id="resultado" class="result">Esperando validacion</div>
+      <div id="estadoFinal" class="final"></div>
+      <div id="mensajeError" class="error hidden"></div>
+    </section>
+
+    <section class="card trace">
+      <h2>Traza AFND</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Simbolo</th>
+            <th>Estados antes</th>
+            <th>Estados despues</th>
+          </tr>
+        </thead>
+        <tbody id="trazaBody">
+          <tr><td colspan="4" class="empty">Sin datos aun.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card reference">
+      <h2>Referencia</h2>
+      <p><strong>Alfabeto:</strong> {h, t, m, c}</p>
+      <ul>
+        <li>h = HDR</li>
+        <li>t = TEMP</li>
+        <li>m = HUM</li>
+        <li>c = CRC</li>
+      </ul>
+      <p><strong>Estados validos:</strong> q0, q1, q2</p>
+      <p><strong>Aceptacion:</strong> q2</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

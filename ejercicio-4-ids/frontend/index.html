@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AFND IDS</title>
+  <meta name="description" content="AFND para detección de patrones de ataque en red (IDS) - Teoría de Autómatas">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="terminal">
+    <section class="block">
+      <h1>IDS - Deteccion de Patrones de Ataque</h1>
+      <p>AFND con seguimiento de conjuntos de estados activos.</p>
+    </section>
+
+    <section class="block">
+      <label for="cadena">Flujo de paquetes</label>
+      <div class="row">
+        <input id="cadena" type="text" placeholder="Ej: saaar o soaa" autocomplete="off">
+        <button id="validarBtn">Validar</button>
+      </div>
+      <p class="hint">Alfabeto: s (SYN), a (ACK), r (RST), o (otros)</p>
+
+      <div id="estadoCarga" class="loading hidden">Inspeccionando trafico...</div>
+      <div id="resultado" class="status">Esperando analisis</div>
+      <div id="estadoFinal" class="state"></div>
+      <div id="mensajeError" class="error hidden"></div>
+    </section>
+
+    <section class="block">
+      <h2>Traza AFND</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Simbolo</th>
+            <th>Estados antes</th>
+            <th>Estados despues</th>
+          </tr>
+        </thead>
+        <tbody id="trazaBody">
+          <tr><td colspan="4" class="empty">Sin datos aun.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="block">
+      <h2>Referencia</h2>
+      <p><strong>Alfabeto:</strong> {s, a, r, o}</p>
+      <p>s = SYN, a = ACK, r = RST, o = otros paquetes</p>
+      <p><strong>Estados validos:</strong> q0, q1, q2, q3, qE</p>
+      <p><strong>Aceptacion:</strong> q3</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AFND Bioinformatica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="lab">
+    <section class="card intro">
+      <h1>Reconocimiento de Secuencias Geneticas</h1>
+      <p>Busqueda del patron: K -> G -> (cualquier aminoacido)* -> F</p>
+    </section>
+
+    <section class="card control">
+      <label for="cadena">Secuencia de aminoacidos (simbolica)</label>
+      <div class="row">
+        <input id="cadena" type="text" placeholder="Ej: okgxxfgo" autocomplete="off">
+        <button id="validarBtn">Validar</button>
+      </div>
+      <p class="hint">Alfabeto: k, g, f, x, o</p>
+
+      <div id="estadoCarga" class="loading hidden">Procesando secuencia...</div>
+      <div id="resultado" class="result">Esperando validacion</div>
+      <div id="estadoFinal" class="final"></div>
+      <div id="mensajeError" class="error hidden"></div>
+    </section>
+
+    <section class="card sequence-card">
+      <h2>Secuencia visual</h2>
+      <div id="secuenciaCeldas" class="cells"></div>
+    </section>
+
+    <section class="card trace">
+      <h2>Traza AFND</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Simbolo</th>
+            <th>Estados antes</th>
+            <th>Estados despues</th>
+          </tr>
+        </thead>
+        <tbody id="trazaBody">
+          <tr><td colspan="4" class="empty">Sin datos aun.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card reference">
+      <h2>Referencia</h2>
+      <p><strong>Alfabeto:</strong> {k, g, f, x, o}</p>
+      <ul>
+        <li>k = Lisina (K)</li>
+        <li>g = Glicina (G)</li>
+        <li>f = Fenilalanina (F)</li>
+        <li>x = cualquier aminoacido</li>
+        <li>o = otros residuos no validos</li>
+      </ul>
+      <p><strong>Estados validos:</strong> q0, q1, q2, q3</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
